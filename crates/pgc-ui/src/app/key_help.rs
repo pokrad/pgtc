@@ -99,8 +99,13 @@ impl App {
     fn key_works(&self, cmd: Command) -> bool {
         use Command as C;
         if self.dialog_has_keys() {
-            // a dialog has its own keys; of the global ones only Help reaches it
-            return !matches!(cmd, C::Menu | C::Quit);
+            // a dialog has its own keys; of the global ones only Help reaches it;
+            // F4 only in the row edit dialog (D-076)
+            return match cmd {
+                C::Menu | C::Quit => false,
+                C::EditValue => self.is_enabled(cmd),
+                _ => true,
+            };
         }
         let in_tree = self.focus == Focus::Tree;
         let in_view = self.focus == Focus::Tabs;
@@ -121,13 +126,6 @@ impl App {
             | C::DocStart
             | C::DocEnd => !in_tree || tree_rows,
             C::Accept if in_tree => self.tree.selected().is_some(),
-            // Enter on an error message jumps to its line (D-019)
-            C::Accept => self.query().is_some_and(|q| {
-                q.on_messages()
-                    && q.messages
-                        .get(q.message_cursor)
-                        .is_some_and(|m| m.jump.is_some())
-            }),
             C::ContextMenu | C::QuickSearch if in_tree => tree_rows,
             C::ContextMenu => true,
             // F8 only deletes saved connections (server rows)

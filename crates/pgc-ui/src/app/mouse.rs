@@ -55,7 +55,7 @@ impl App {
                 -3
             };
             // an open combo list first, else a Help window's text
-            if !d.combo_wheel(delta) && !d.text_wheel(delta) {
+            if !d.combo_wheel(delta) && !d.text_wheel(delta) && !d.scroll_wheel(delta) {
                 d.list_wheel(delta);
             }
             return;

@@ -41,3 +41,9 @@ Read through a query tab's own connection. `objects.sql` returns `schema` (NULL 
 schemas), `name`, `kind` and `visible` (on the search path) for schemas, relations,
 functions and types; `columns.sql` the columns of one table (`$1` schema or NULL,
 `$2` table name, both bind parameters).
+
+## Row edit (`row_edit/`, D-076)
+
+`table.sql` is read through a query tab's own connection when a row of a result set is
+first edited: the columns of the table the result comes from (`$1` = table OID as
+text) with their type, whether they are read-only and part of the primary key.

@@ -242,6 +242,7 @@ impl App {
             | DbEvent::Lookup { id, .. }
             | DbEvent::Model { id, .. }
             | DbEvent::Plan { id, .. }
+            | DbEvent::RowEdited { id, .. }
             | DbEvent::Closed { id, .. } => *id,
         };
         // Events of connections closed on request are no longer interesting.
@@ -273,7 +274,8 @@ impl App {
                 DbEvent::Query { .. }
                 | DbEvent::Notice { .. }
                 | DbEvent::Model { .. }
-                | DbEvent::Plan { .. },
+                | DbEvent::Plan { .. }
+                | DbEvent::RowEdited { .. },
             ) => {}
             (_, DbEvent::Nodes { key, result, .. }) => {
                 let Some(nid) = self.pending.remove(&key) else {
@@ -359,7 +361,8 @@ impl App {
                     | DbEvent::Notice { .. }
                     | DbEvent::Lookup { .. }
                     | DbEvent::Model { .. }
-                    | DbEvent::Plan { .. } => {}
+                    | DbEvent::Plan { .. }
+                    | DbEvent::RowEdited { .. } => {}
                 }
             }
         }

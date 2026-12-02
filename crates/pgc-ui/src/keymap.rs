@@ -206,6 +206,8 @@ commands! {
     FindObject = "find_object", "Find an object below the selected tree row", Find;
     SelectTopRows = "select_top_rows", "Select the top 100 rows of the table or view in a new query tab", Actions;
     ShowMessages = "show_messages", "Switch between results and messages", Results;
+    EditRow = "edit_row", "Edit the row (a result of one table with a primary key); in Messages: jump to the line", Results;
+    EditValue = "edit_value", "Edit the value of the field in a multi-line box (row edit)", Editing;
     NextResult = "next_result", "Next result set", Results;
     PrevResult = "prev_result", "Previous result set", Results;
     NextResultTab = "next_result_tab", "Next result set, then Messages", Results;
@@ -435,7 +437,8 @@ const DEFAULTS: &[(Context, Command, &[&str])] = &[
     (Context::Results, Command::DocEnd, &["Ctrl+End"]),
     (Context::Results, Command::Copy, &["Ctrl+C", "Ctrl+Insert"]),
     (Context::Results, Command::SelectAll, &["Ctrl+A"]),
-    (Context::Results, Command::Accept, &["Enter"]),
+    // a result set: edit the row (D-076); Messages: jump to the line (D-019)
+    (Context::Results, Command::EditRow, &["Enter"]),
     (Context::Results, Command::FetchAll, &["Alt+End"]),
     (Context::Results, Command::ContextMenu, &["F2"]),
     (Context::Results, Command::ShowMessages, &["Alt+M"]),
@@ -626,6 +629,7 @@ const DEFAULTS: &[(Context, Command, &[&str])] = &[
     (Context::Dialog, Command::Toggle, &["Space"]),
     (Context::Dialog, Command::Backspace, &["Backspace"]),
     (Context::Dialog, Command::Delete, &["Delete"]),
+    (Context::Dialog, Command::EditValue, &["F4"]),
 ];
 
 /// Key bindings per context.

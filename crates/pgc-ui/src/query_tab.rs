@@ -509,7 +509,7 @@ impl QueryState {
 
 /// `ERROR:  message` with psql's `LINE n:` text (if any) and DETAIL / HINT / CONTEXT
 /// lines (psql style).
-fn format_message(m: &ServerMessage, line: Option<&str>) -> String {
+pub(crate) fn format_message(m: &ServerMessage, line: Option<&str>) -> String {
     let mut s = format!("{}:  {}", m.severity, m.message);
     if let Some(l) = line {
         s.push('\n');
@@ -596,6 +596,7 @@ mod tests {
                 columns: vec![Column {
                     name: "a".into(),
                     type_oid: 23,
+                    ..Default::default()
                 }],
                 title: None,
             },
@@ -671,6 +672,7 @@ mod tests {
                 columns: vec![Column {
                     name: "a".into(),
                     type_oid: 23,
+                    ..Default::default()
                 }],
                 title: None,
             },
@@ -697,6 +699,7 @@ mod tests {
             columns: vec![Column {
                 name: "a".into(),
                 type_oid: 23,
+                ..Default::default()
             }],
             title: None,
         };

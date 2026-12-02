@@ -60,6 +60,7 @@ async fn scheme_preview_html() {
             let col = |n: &str, t| pgc_db::Column {
                 name: n.into(),
                 type_oid: t,
+                ..Default::default()
             };
             q.apply(
                 pgc_db::QueryEvent::ResultStart {
@@ -246,6 +247,7 @@ async fn readme_screenshots() {
         let col = |n: &str, t| pgc_db::Column {
             name: n.into(),
             type_oid: t,
+            ..Default::default()
         };
         q.apply(
             pgc_db::QueryEvent::ResultStart {

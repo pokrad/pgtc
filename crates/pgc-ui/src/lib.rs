@@ -23,6 +23,7 @@ mod profiler;
 mod profiler_restore;
 mod psql;
 mod query_tab;
+mod row_edit;
 pub mod setup;
 mod template_complete;
 mod template_dialog;

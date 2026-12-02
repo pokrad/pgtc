@@ -657,6 +657,7 @@ fn result(a: &mut App, title: Option<&str>, cols: &[(&str, u32)], rows: &[&[&str
                 .map(|(n, t)| pgc_db::Column {
                     name: (*n).into(),
                     type_oid: *t,
+                    ..Default::default()
                 })
                 .collect(),
             title: title.map(str::to_owned),
@@ -1691,6 +1692,124 @@ async fn help_screenshots() {
         q.message_cursor = q.messages.len().saturating_sub(2);
     }
     out.shot("query-error", &a, Crop::Full);
+
+    // editing a row of a one-table result (D-076)
+    let (mut a, _d, ids2) = scene();
+    short_tree(&mut a, ids2);
+    query_tab(
+        &mut a,
+        ids2,
+        "SELECT * FROM person.address WHERE city = 'Bothell';",
+    );
+    a.connections
+        .insert(99, Target::Query(a.tabs[a.active_tab].id));
+    start(&mut a);
+    let address_cols: &[(&str, u32)] = &[
+        ("addressid", 23),
+        ("addressline1", 1043),
+        ("addressline2", 1043),
+        ("city", 1043),
+        ("stateprovinceid", 23),
+        ("postalcode", 1043),
+        ("rowguid", 2950),
+        ("modifieddate", 1114),
+    ];
+    result(
+        &mut a,
+        None,
+        address_cols,
+        &[
+            &[
+                "5",
+                "1970 Napa Ct.",
+                "\\N",
+                "Bothell",
+                "79",
+                "98011",
+                "9aadcb0d-36cf-483f-84d8-585c2d4ec6e9",
+                "2007-12-04 00:00:00",
+            ],
+            &[
+                "15",
+                "3285 Rambling Rose Ave.",
+                "Unit 2B",
+                "Bothell",
+                "79",
+                "98011",
+                "e8e81cd1-9b9c-4ea2-9e83-2ffd9ae84ad6",
+                "2014-01-13 00:00:00",
+            ],
+            &[
+                "21",
+                "620 W. Tucker Rd.",
+                "\\N",
+                "Bothell",
+                "79",
+                "98011",
+                "35fbc1d5-e6c2-4e5c-9a52-b1c5ffbfb8c8",
+                "2013-09-21 00:00:00",
+            ],
+        ],
+        false,
+    );
+    tag(&mut a, "SELECT 3");
+    finished(&mut a, 6, TxStatus::Idle);
+    {
+        let rs = &mut a.query_mut().unwrap().results[0];
+        for (i, c) in rs.columns.iter_mut().enumerate() {
+            c.table_oid = 18_200;
+            c.column_id = i as i16 + 1;
+        }
+        rs.row = 1;
+    }
+    a.focus = Focus::Results;
+    key(&mut a, "Enter");
+    let lookup = a
+        .template_lookups
+        .iter()
+        .find(|(_, t)| matches!(t, LookupTarget::RowSource { .. }))
+        .map(|(k, _)| *k)
+        .expect("the table is read");
+    let types = [
+        "integer",
+        "character varying(60)",
+        "character varying(60)",
+        "character varying(30)",
+        "integer",
+        "character varying(15)",
+        "uuid",
+        "timestamp without time zone",
+    ];
+    let table: Vec<Vec<String>> = address_cols
+        .iter()
+        .zip(types)
+        .enumerate()
+        .map(|(i, ((name, _), ty))| {
+            let base = ty.split('(').next().unwrap_or(ty).to_owned();
+            let pk = if i == 0 { "true" } else { "false" };
+            vec![
+                "person".to_owned(),
+                "address".to_owned(),
+                (i + 1).to_string(),
+                (*name).to_owned(),
+                ty.to_owned(),
+                base,
+                "false".to_owned(),
+                pk.to_owned(),
+            ]
+        })
+        .collect();
+    a.update(
+        Msg::Db(pgc_db::DbEvent::Lookup {
+            id: 99,
+            key: lookup,
+            result: Ok(table),
+        }),
+        &Hits::default(),
+    );
+    a.dialogs.last_mut().unwrap().focus_on("v2");
+    a.dialogs.last_mut().unwrap().set_text("v2", "Suite 210");
+    out.shot("row-edit", &a, Crop::Full);
 
     // an open transaction: auto commit off
     let (mut a, _d, ids2) = scene();

@@ -68,6 +68,9 @@ pub struct ResultSet {
     pub exported_total: Option<u64>,
     /// Label of a psql-style command's result (D-054).
     pub title: Option<String>,
+    /// What editing a row needs, once read (D-076); an error says why the rows
+    /// cannot be edited.
+    pub edit: Option<Result<crate::row_edit::EditSource, String>>,
 }
 
 impl ResultSet {
@@ -89,7 +92,23 @@ impl ResultSet {
             all_selected: false,
             exported_total: None,
             title: None,
+            edit: None,
         }
+    }
+
+    /// Replaces row `index` with its values as they are now (an edited row, D-076).
+    pub fn replace_row(&mut self, index: usize, row: Vec<Value>) {
+        let Some(slot) = self.rows.get_mut(index) else {
+            return;
+        };
+        for (w, v) in self.widths.iter_mut().zip(&row) {
+            let len = match v {
+                Some(s) => display_width(s, MAX_COL_WIDTH),
+                None => NULL.len(),
+            };
+            *w = (*w).max(len.min(MAX_COL_WIDTH));
+        }
+        *slot = row;
     }
 
     pub fn push_rows(&mut self, rows: Vec<Vec<Value>>) {
@@ -373,10 +392,12 @@ mod tests {
             Column {
                 name: "id".into(),
                 type_oid: 23,
+                ..Default::default()
             },
             Column {
                 name: "note".into(),
                 type_oid: 25,
+                ..Default::default()
             },
         ]);
         rs.push_rows(vec![

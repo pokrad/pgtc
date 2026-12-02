@@ -116,10 +116,14 @@ impl ServerMessage {
 }
 
 /// A result column.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Column {
     pub name: String,
     pub type_oid: u32,
+    /// Table the column comes from (0: an expression, D-076).
+    pub table_oid: u32,
+    /// Its attribute number in that table (0: none).
+    pub column_id: i16,
 }
 
 /// A value as text (`None` = SQL NULL), kept compact (D-019).
@@ -202,6 +206,7 @@ pub(crate) async fn catalog(
                 .map(|c| Column {
                     name: c.name().to_owned(),
                     type_oid: c.type_().oid(),
+                    ..Column::default()
                 })
                 .collect();
             Ok::<_, tokio_postgres::Error>((columns, values))
@@ -371,6 +376,8 @@ pub(crate) async fn execute(
                                         .map(|c| Column {
                                             name: c.name().to_owned(),
                                             type_oid: c.type_oid(),
+                                            table_oid: c.table_oid(),
+                                            column_id: c.column_id(),
                                         })
                                         .collect(),
                                     title: None,

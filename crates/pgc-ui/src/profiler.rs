@@ -427,6 +427,7 @@ fn empty_grid() -> ResultSet {
             .map(|(name, numeric)| Column {
                 name: (*name).to_owned(),
                 type_oid: if *numeric { 701 } else { 25 },
+                ..Default::default()
             })
             .collect(),
     )

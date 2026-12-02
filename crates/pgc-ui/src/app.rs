@@ -28,6 +28,7 @@ mod profiler_restore;
 mod query;
 mod result_export;
 mod results;
+mod row_edit;
 mod settings_dialog;
 mod state;
 mod statement_pane;
@@ -504,6 +505,8 @@ pub struct App {
     closing: Closing,
     /// `Esc` waiting for a digit (D-032).
     esc: EscState,
+    /// The row edit dialog of a query tab (D-076).
+    row_edit: Option<state::RowEditState>,
     /// Logging settings the profiler left changed, and putting them back (D-058).
     recovery: Recovery,
 }
@@ -637,6 +640,7 @@ impl App {
             },
             closing: Closing::default(),
             esc: EscState::default(),
+            row_edit: None,
             recovery,
         };
         if let Some(resolved) = startup {
@@ -826,6 +830,12 @@ impl App {
             Command::SqlProfiler => self.dashboard_target().is_some(),
             Command::DbStats => self.db_stats_target().is_some(),
             Command::DbStatsRefresh => self.db_stats().is_some(),
+            // a row of a result set (D-076); in Messages: jump to the line (D-019)
+            Command::EditRow => self.edit_row_enabled(),
+            Command::EditValue => self
+                .dialogs
+                .last()
+                .is_some_and(|d| matches!(d.kind, DialogKind::EditRow { .. })),
             // Messages: the context menu (D-019)
             Command::Accept | Command::Copy if self.focus == Focus::Results => {
                 self.query().is_some_and(|q| {
@@ -1000,6 +1010,7 @@ impl App {
         self.sync_export_dialog();
         self.sync_picker();
         self.sync_psql_dialog();
+        self.sync_row_dialog();
         self.sync_ai_dialog();
         self.refresh_ai_completion();
         self.sync_ai_settings();
@@ -1131,6 +1142,11 @@ impl App {
                 return;
             }
             // autocomplete in the F8 prompt box (D-073)
+            // F4 in the row edit dialog: the field in a multi-line box (D-076)
+            if cmd == Some(Command::EditValue) {
+                self.open_value_box();
+                return;
+            }
             if self.in_ai_prompt() {
                 if self.ai.completion.is_some() && self.ai_completion_key(&ev, cmd) {
                     return;
@@ -1753,6 +1769,10 @@ impl App {
                     }
                     (DialogKind::TemplateVariant { tab }, Button::Ok) => {
                         self.template_variant_chosen(dialog, tab);
+                    }
+                    (DialogKind::EditRow { .. }, Button::Ok) => self.row_dialog_ok(dialog),
+                    (DialogKind::EditRowValue { field }, Button::Ok) => {
+                        self.value_box_done(&dialog, field);
                     }
                     (DialogKind::TemplatePicker, Button::Ok) => self.template_chosen(dialog),
                     (DialogKind::TemplateRow, Button::Ok) => self.row_done(dialog),

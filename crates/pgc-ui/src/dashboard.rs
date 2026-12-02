@@ -1194,6 +1194,7 @@ fn grid_for(list: List, mode: DurationMode) -> ResultSet {
                 },
                 // int8 / text: only used for the alignment
                 type_oid: if *numeric { 20 } else { 25 },
+                ..Default::default()
             })
             .collect(),
     )

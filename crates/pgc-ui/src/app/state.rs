@@ -327,3 +327,24 @@ pub(super) struct AiState {
     /// Without a sink (tests): the request that would have been sent.
     pub(super) unsent: Option<crate::ai::Request>,
 }
+
+/// A row of a result set: query tab, run, result set, row (D-076).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct RowRef {
+    pub(super) tab: u64,
+    pub(super) run: u64,
+    pub(super) set: usize,
+    pub(super) row: usize,
+}
+
+/// The row edit dialog (D-076): the row, its values when the dialog opened, which
+/// fields show their value escaped (it has line breaks or tabs), the NULL boxes as
+/// last seen, and the update on its way.
+#[derive(Debug)]
+pub(super) struct RowEditState {
+    pub(super) at: RowRef,
+    pub(super) original: Vec<pgc_db::Value>,
+    pub(super) escaped: Vec<bool>,
+    pub(super) nulls: Vec<bool>,
+    pub(super) sending: Option<u64>,
+}

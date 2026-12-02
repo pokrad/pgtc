@@ -143,8 +143,10 @@ impl App {
                 // a COMMIT sent for closing will not be answered
                 self.commit_lost(tab);
                 self.drop_tab_lookups(tab);
+                self.row_edit_lost(tab);
             }
             DbEvent::Lookup { key, result, .. } => self.lookup_loaded(key, result),
+            DbEvent::RowEdited { key, edited, .. } => self.row_edited(tab, key, edited),
             DbEvent::Nodes { .. }
             | DbEvent::Definition { .. }
             | DbEvent::Model { .. }

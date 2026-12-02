@@ -216,6 +216,7 @@ fn empty_grid() -> ResultSet {
             .map(|name| Column {
                 name: (*name).to_owned(),
                 type_oid: 25,
+                ..Default::default()
             })
             .collect(),
     )

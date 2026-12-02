@@ -1,0 +1,531 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="646" viewBox="0 0 1080 646" font-family="Cascadia Mono, Consolas, 'DejaVu Sans Mono', Menlo, monospace" font-size="15" shape-rendering="crispEdges" xml:space="preserve">
+<rect width="1080" height="646" fill="#0037da"/>
+<rect x="0" y="0" width="1080.5" height="19.5" fill="#3a96dd"/>
+<text x="27" y="14.25" fill="#0c0c0c" text-decoration="underline">F</text>
+<text x="36 45 54" y="14.25" fill="#0c0c0c">ile</text>
+<text x="99" y="14.25" fill="#0c0c0c" text-decoration="underline">V</text>
+<text x="108 117 126" y="14.25" fill="#0c0c0c">iew</text>
+<text x="171" y="14.25" fill="#0c0c0c" text-decoration="underline">Q</text>
+<text x="180 189 198 207" y="14.25" fill="#0c0c0c">uery</text>
+<text x="252" y="14.25" fill="#0c0c0c" text-decoration="underline">T</text>
+<text x="261 270 279 288" y="14.25" fill="#0c0c0c">ools</text>
+<text x="333" y="14.25" fill="#0c0c0c" text-decoration="underline">S</text>
+<text x="342 351 360 369 378 387 396" y="14.25" fill="#0c0c0c">ettings</text>
+<text x="441" y="14.25" fill="#0c0c0c" text-decoration="underline">H</text>
+<text x="450 459 468" y="14.25" fill="#0c0c0c">elp</text>
+<rect x="1.9" y="25.9" width="7.1" height="1.2000008" fill="#cccccc"/>
+<rect x="1.9" y="25.9" width="1.1999999" height="12.1" fill="#cccccc"/>
+<rect x="5.9" y="29.9" width="3.1" height="1.2000008" fill="#cccccc"/>
+<rect x="5.9" y="29.9" width="1.1999998" height="8.1" fill="#cccccc"/>
+<rect x="9" y="25.9" width="270" height="1.2000008" fill="#cccccc"/>
+<rect x="9" y="29.9" width="270" height="1.2000008" fill="#cccccc"/>
+<rect x="279" y="25.9" width="7.100006" height="1.2000008" fill="#cccccc"/>
+<rect x="284.9" y="25.9" width="1.2000122" height="12.1" fill="#cccccc"/>
+<rect x="279" y="29.9" width="3.100006" height="1.2000008" fill="#cccccc"/>
+<rect x="280.9" y="29.9" width="1.2000122" height="8.1" fill="#cccccc"/>
+<rect x="289.9" y="25.9" width="7.100006" height="1.2000008" fill="#cccccc"/>
+<rect x="289.9" y="25.9" width="1.2000122" height="12.1" fill="#cccccc"/>
+<rect x="293.9" y="29.9" width="3.100006" height="1.2000008" fill="#cccccc"/>
+<rect x="293.9" y="29.9" width="1.2000122" height="8.1" fill="#cccccc"/>
+<rect x="297" y="25.9" width="774" height="1.2000008" fill="#cccccc"/>
+<rect x="297" y="29.9" width="774" height="1.2000008" fill="#cccccc"/>
+<rect x="1071" y="25.9" width="7.0999756" height="1.2000008" fill="#cccccc"/>
+<rect x="1076.9" y="25.9" width="1.1999512" height="12.1" fill="#cccccc"/>
+<rect x="1071" y="29.9" width="3.0999756" height="1.2000008" fill="#cccccc"/>
+<rect x="1072.9" y="29.9" width="1.1999512" height="8.1" fill="#cccccc"/>
+<rect x="9" y="38" width="270.5" height="19.5" fill="#cccccc"/>
+<rect x="387" y="38" width="252.5" height="19.5" fill="#3a96dd"/>
+<rect x="1.9" y="38" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="38" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="99 108 117 126 135 144 153 162 171 180 189" y="52.25" fill="#0c0c0c">Connections</text>
+<rect x="280.9" y="38" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="38" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="38" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="38" width="1.2000122" height="19" fill="#cccccc"/>
+<text x="306 315 324 333 342 351 360" y="52.25" fill="#cccccc">Default</text>
+<text x="396 405 414 423 432" y="52.25" fill="#0c0c0c">Query</text>
+<text x="450" y="52.25" fill="#0c0c0c">1</text>
+<text x="468" y="52.25" fill="#0c0c0c">–</text>
+<text x="486 495 504 513 522 531 540 549 558 567 576 585 594 603" y="52.25" fill="#0c0c0c">adventureworks</text>
+<text x="621" y="52.25" fill="#0c0c0c">×</text>
+<rect x="1072.9" y="38" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="38" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="57" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="57" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="5.75" y="65.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="9" y="65.75" width="270" height="1.5" fill="#cccccc"/>
+<rect x="280.9" y="57" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="57" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="279" y="65.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="289.9" y="57" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="57" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.75" y="65.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="297" y="65.75" width="774" height="1.5" fill="#cccccc"/>
+<rect x="1072.9" y="57" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="57" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1071" y="65.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="1.9" y="76" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="76" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="18" y="90.25" fill="#cccccc">▼</text>
+<text x="36 45 54 63 72" y="90.25" fill="#cccccc">local</text>
+<text x="90 99 108 117 126 135 144 153 162 171 180" y="90.25" fill="#cccccc">(connected)</text>
+<rect x="280.9" y="76" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="76" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="76" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="76" width="1.2000122" height="19" fill="#cccccc"/>
+<text x="315" y="90.25" fill="#3a96dd">1</text>
+<text x="333 342 351 360 369 378" y="90.25" fill="#f9f1a5">SELECT</text>
+<text x="396" y="90.25" fill="#f2f2f2">*</text>
+<text x="414 423 432 441" y="90.25" fill="#f9f1a5">FROM</text>
+<text x="459 468 477 486 495 504" y="90.25" fill="#cccccc">person</text>
+<text x="513" y="90.25" fill="#f2f2f2">.</text>
+<text x="522 531 540 549 558 567 576" y="90.25" fill="#cccccc">address</text>
+<text x="594 603 612 621 630" y="90.25" fill="#f9f1a5">WHERE</text>
+<text x="648 657 666 675" y="90.25" fill="#cccccc">city</text>
+<text x="693" y="90.25" fill="#f2f2f2">=</text>
+<text x="711 720 729 738 747 756 765 774 783" y="90.25" fill="#16c60c">'Bothell'</text>
+<text x="792" y="90.25" fill="#f2f2f2">;</text>
+<rect x="1072.9" y="76" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="76" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="95" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="95" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="36" y="109.25" fill="#cccccc">▼</text>
+<text x="54 63 72 81 90 99 108 117 126" y="109.25" fill="#cccccc">Databases</text>
+<text x="144 153 162" y="109.25" fill="#cccccc">(2)</text>
+<rect x="280.9" y="95" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="95" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="95" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="95" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="95" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="95" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="9" y="114" width="1035.5" height="19.5" fill="#cccccc"/>
+<rect x="1.9" y="114" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="114" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="114" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="114" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="133" width="1008.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="133" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="133" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="133" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="141.75" width="5.25" height="1.5" fill="#0c0c0c"/>
+<rect x="48.75" y="141.75" width="1.5" height="10.25" fill="#0c0c0c"/>
+<rect x="54" y="141.75" width="360" height="1.5" fill="#0c0c0c"/>
+<text x="423 432 441 450" y="147.25" fill="#0037da">Edit</text>
+<text x="468 477 486" y="147.25" fill="#0037da">row</text>
+<text x="504" y="147.25" fill="#0037da">–</text>
+<text x="522 531 540 549 558 567 576 585 594 603 612 621 630 639" y="147.25" fill="#0037da">person.address</text>
+<rect x="657" y="141.75" width="369" height="1.5" fill="#0c0c0c"/>
+<rect x="1026" y="141.75" width="5.25" height="1.5" fill="#0c0c0c"/>
+<rect x="1029.75" y="141.75" width="1.5" height="10.25" fill="#0c0c0c"/>
+<rect x="1072.9" y="133" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="133" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="152" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="152" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="152" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="152" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="152" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="152" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="152" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117 126 135" y="166.25" fill="#0c0c0c">addressid</text>
+<text x="153 162 171 180 189 198 207" y="166.25" fill="#0c0c0c">integer</text>
+<text x="441 450" y="166.25" fill="#0c0c0c">15</text>
+<text x="945" y="166.25" fill="#0c0c0c">[</text>
+<text x="963" y="166.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="166.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="152" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="152" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="152" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="171" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="171" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="171" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="171" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="171" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="171" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="171" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117 126 135 144 153 162" y="185.25" fill="#0c0c0c">addressline1</text>
+<text x="180 189 198 207 216 225 234 243 252" y="185.25" fill="#0c0c0c">character</text>
+<text x="270 279 288 297 306 315 324 333 342 351 360" y="185.25" fill="#0c0c0c">varying(60)</text>
+<text x="441 450 459 468" y="185.25" fill="#0c0c0c">3285</text>
+<text x="486 495 504 513 522 531 540 549" y="185.25" fill="#0c0c0c">Rambling</text>
+<text x="567 576 585 594" y="185.25" fill="#0c0c0c">Rose</text>
+<text x="612 621 630 639" y="185.25" fill="#0c0c0c">Ave.</text>
+<text x="945" y="185.25" fill="#0c0c0c">[</text>
+<text x="963" y="185.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="185.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="171" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="171" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="171" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="190" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="190" width="81.5" height="19.5" fill="#3a96dd"/>
+<rect x="522" y="190" width="9.5" height="19.5" fill="#0c0c0c"/>
+<rect x="531" y="190" width="414.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="190" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="190" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="190" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="190" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="190" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117 126 135 144 153 162" y="204.25" fill="#0c0c0c">addressline2</text>
+<text x="180 189 198 207 216 225 234 243 252" y="204.25" fill="#0c0c0c">character</text>
+<text x="270 279 288 297 306 315 324 333 342 351 360" y="204.25" fill="#0c0c0c">varying(60)</text>
+<text x="441 450 459 468 477" y="204.25" fill="#0c0c0c" font-weight="700">Suite</text>
+<text x="495 504 513" y="204.25" fill="#0c0c0c" font-weight="700">210</text>
+<text x="945" y="204.25" fill="#0c0c0c">[</text>
+<text x="963" y="204.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="204.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="190" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="190" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="190" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="209" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="209" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="209" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="209" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="209" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="209" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="209" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90" y="223.25" fill="#0c0c0c">city</text>
+<text x="108 117 126 135 144 153 162 171 180" y="223.25" fill="#0c0c0c">character</text>
+<text x="198 207 216 225 234 243 252 261 270 279 288" y="223.25" fill="#0c0c0c">varying(30)</text>
+<text x="441 450 459 468 477 486 495" y="223.25" fill="#0c0c0c">Bothell</text>
+<text x="945" y="223.25" fill="#0c0c0c">[</text>
+<text x="963" y="223.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="223.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="209" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="209" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="209" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="228" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="228" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="228" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="228" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="228" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="228" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="228" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117 126 135 144 153 162 171 180 189" y="242.25" fill="#0c0c0c">stateprovinceid</text>
+<text x="207 216 225 234 243 252 261" y="242.25" fill="#0c0c0c">integer</text>
+<text x="441 450" y="242.25" fill="#0c0c0c">79</text>
+<text x="945" y="242.25" fill="#0c0c0c">[</text>
+<text x="963" y="242.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="242.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="228" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="228" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="228" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="247" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="247" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="247" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="247" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="247" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="247" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="247" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117 126 135 144" y="261.25" fill="#0c0c0c">postalcode</text>
+<text x="162 171 180 189 198 207 216 225 234" y="261.25" fill="#0c0c0c">character</text>
+<text x="252 261 270 279 288 297 306 315 324 333 342" y="261.25" fill="#0c0c0c">varying(15)</text>
+<text x="441 450 459 468 477" y="261.25" fill="#0c0c0c">98011</text>
+<text x="945" y="261.25" fill="#0c0c0c">[</text>
+<text x="963" y="261.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="261.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="247" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="247" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="247" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="266" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="266" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="266" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="266" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="266" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="266" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="266" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117" y="280.25" fill="#0c0c0c">rowguid</text>
+<text x="135 144 153 162" y="280.25" fill="#0c0c0c">uuid</text>
+<text x="441 450 459 468 477 486 495 504 513 522 531 540 549 558 567 576 585 594 603 612 621 630 639 648 657 666 675 684 693 702 711 720 729 738 747 756" y="280.25" fill="#0c0c0c">e8e81cd1-9b9c-4ea2-9e83-2ffd9ae84ad6</text>
+<text x="945" y="280.25" fill="#0c0c0c">[</text>
+<text x="963" y="280.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="280.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="266" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="266" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="266" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="285" width="405.5" height="19.5" fill="#cccccc"/>
+<rect x="441" y="285" width="504.5" height="19.5" fill="#3a96dd"/>
+<rect x="945" y="285" width="99.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="285" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="285" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="285" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="285" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="63 72 81 90 99 108 117 126 135 144 153 162" y="299.25" fill="#0c0c0c">modifieddate</text>
+<text x="180 189 198 207 216 225 234 243 252" y="299.25" fill="#0c0c0c">timestamp</text>
+<text x="270 279 288 297 306 315 324" y="299.25" fill="#0c0c0c">without</text>
+<text x="342 351 360 369" y="299.25" fill="#0c0c0c">time</text>
+<text x="387 396 405 414" y="299.25" fill="#0c0c0c">zone</text>
+<text x="441 450 459 468 477 486 495 504 513 522" y="299.25" fill="#0c0c0c">2014-01-13</text>
+<text x="540 549 558 567 576 585 594 603" y="299.25" fill="#0c0c0c">00:00:00</text>
+<text x="945" y="299.25" fill="#0c0c0c">[</text>
+<text x="963" y="299.25" fill="#0c0c0c">]</text>
+<text x="981 990 999 1008" y="299.25" fill="#0c0c0c">NULL</text>
+<rect x="1029.75" y="285" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="285" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="285" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="304" width="1008.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="304" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="304" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="304" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="304" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1029.75" y="304" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="304" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="304" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="323" width="1008.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="323" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="323" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="323" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="323" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="450 459" y="337.25" fill="#0c0c0c">[&lt;</text>
+<text x="477" y="337.25" fill="#0037da" text-decoration="underline">O</text>
+<text x="486" y="337.25" fill="#0c0c0c">K</text>
+<text x="504 513" y="337.25" fill="#0c0c0c">&gt;]</text>
+<text x="531" y="337.25" fill="#0c0c0c">[</text>
+<text x="549" y="337.25" fill="#0037da" text-decoration="underline">C</text>
+<text x="558 567 576 585 594" y="337.25" fill="#0c0c0c">ancel</text>
+<text x="612" y="337.25" fill="#0c0c0c">]</text>
+<rect x="1029.75" y="323" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="323" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="323" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="342" width="1008.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="342" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="342" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="342" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="48.75" y="342" width="1.5" height="10.25" fill="#0c0c0c"/>
+<rect x="48.75" y="350.75" width="5.25" height="1.5" fill="#0c0c0c"/>
+<rect x="54" y="350.75" width="972" height="1.5" fill="#0c0c0c"/>
+<rect x="1029.75" y="342" width="1.5" height="10.25" fill="#0c0c0c"/>
+<rect x="1026" y="350.75" width="5.25" height="1.5" fill="#0c0c0c"/>
+<rect x="1072.9" y="342" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="342" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="36" y="361" width="1008.5" height="19.5" fill="#cccccc"/>
+<rect x="1044" y="361" width="18.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="361" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="361" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="1044" y="369.75" width="18" height="1.5" fill="#767676"/>
+<rect x="1062" y="369.75" width="9" height="1.5" fill="#cccccc"/>
+<rect x="1072.9" y="361" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="361" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1071" y="369.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="54" y="380" width="1008.5" height="19.5" fill="#0c0c0c"/>
+<rect x="1.9" y="380" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="380" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="90" y="394.25" fill="#767676">►</text>
+<text x="108 117 126 135 144" y="394.25" fill="#767676">sales</text>
+<rect x="280.9" y="380" width="1.2000122" height="19" fill="#767676"/>
+<rect x="284.9" y="380" width="1.2000122" height="19" fill="#767676"/>
+<rect x="289.9" y="380" width="1.2000122" height="19" fill="#767676"/>
+<rect x="293.9" y="380" width="1.2000122" height="19" fill="#767676"/>
+<text x="306 315 324 333 342 351 360 369" y="394.25" fill="#767676">Messages</text>
+<text x="387 396 405" y="394.25" fill="#767676">(2)</text>
+<rect x="435.75" y="380" width="1.5" height="19" fill="#767676"/>
+<text x="459 468" y="394.25" fill="#767676">1:</text>
+<text x="486" y="394.25" fill="#767676">3</text>
+<text x="504 513 522 531" y="394.25" fill="#767676">rows</text>
+<rect x="1072.9" y="380" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="380" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="399" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="399" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="72" y="413.25" fill="#cccccc">►</text>
+<text x="90 99 108 117 126 135 144 153 162 171 180 189 198" y="413.25" fill="#cccccc">Subscriptions</text>
+<rect x="280.9" y="399" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="399" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="399" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="399" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.75" y="407.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="297" y="407.75" width="774" height="1.5" fill="#cccccc"/>
+<rect x="1072.9" y="399" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="399" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1071" y="407.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="297" y="418" width="774.5" height="19.5" fill="#3a96dd"/>
+<rect x="1.9" y="418" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="418" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="54" y="432.25" fill="#cccccc">►</text>
+<text x="72 81 90 99 108 117 126 135" y="432.25" fill="#cccccc">postgres</text>
+<rect x="280.9" y="418" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="418" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="418" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="418" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="327.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="333 342 351 360 369 378 387 396 405" y="432.25" fill="#0c0c0c">addressid</text>
+<rect x="417.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="423 432 441 450 459 468 477 486 495 504 513 522" y="432.25" fill="#0c0c0c">addressline1</text>
+<rect x="633.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="639 648 657 666 675 684 693 702 711 720 729 738" y="432.25" fill="#0c0c0c">addressline2</text>
+<rect x="750.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="756 765 774 783" y="432.25" fill="#0c0c0c">city</text>
+<rect x="822.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="828 837 846 855 864 873 882 891 900 909 918 927 936 945 954" y="432.25" fill="#0c0c0c">stateprovinceid</text>
+<rect x="966.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<text x="972 981 990 999 1008 1017 1026 1035 1044 1053" y="432.25" fill="#0c0c0c">postalcode</text>
+<rect x="1065.75" y="418" width="1.5" height="19" fill="#0c0c0c"/>
+<rect x="1072.9" y="418" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="418" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="437" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="437" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="36" y="451.25" fill="#cccccc">►</text>
+<text x="54 63 72 81 90 99 108 117 126 135 144" y="451.25" fill="#cccccc">Login/Group</text>
+<text x="162 171 180 189 198" y="451.25" fill="#cccccc">Roles</text>
+<text x="216 225 234" y="451.25" fill="#cccccc">(4)</text>
+<rect x="280.9" y="437" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="437" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="437" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="437" width="1.2000122" height="19" fill="#cccccc"/>
+<text x="315" y="451.25" fill="#c19c00">1</text>
+<rect x="327.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<text x="405" y="451.25" fill="#cccccc">5</text>
+<rect x="417.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<text x="423 432 441 450" y="451.25" fill="#cccccc">1970</text>
+<text x="468 477 486 495" y="451.25" fill="#cccccc">Napa</text>
+<text x="513 522 531" y="451.25" fill="#cccccc">Ct.</text>
+<rect x="633.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<text x="639 648 657 666 675 684" y="451.25" fill="#3a96dd">[null]</text>
+<rect x="750.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<text x="756 765 774 783 792 801 810" y="451.25" fill="#cccccc">Bothell</text>
+<rect x="822.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<text x="945 954" y="451.25" fill="#cccccc">79</text>
+<rect x="966.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<text x="972 981 990 999 1008" y="451.25" fill="#cccccc">98011</text>
+<rect x="1065.75" y="437" width="1.5" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="437" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="437" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="333" y="456" width="81.5" height="19.5" fill="#cccccc"/>
+<rect x="1.9" y="456" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="456" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="36" y="470.25" fill="#cccccc">►</text>
+<text x="54 63 72 81 90 99 108 117 126 135 144" y="470.25" fill="#cccccc">Tablespaces</text>
+<rect x="280.9" y="456" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="456" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="456" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="456" width="1.2000122" height="19" fill="#cccccc"/>
+<text x="315" y="470.25" fill="#c19c00">2</text>
+<rect x="327.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<text x="396 405" y="470.25" fill="#0c0c0c">15</text>
+<rect x="417.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<text x="423 432 441 450" y="470.25" fill="#cccccc">3285</text>
+<text x="468 477 486 495 504 513 522 531" y="470.25" fill="#cccccc">Rambling</text>
+<text x="549 558 567 576" y="470.25" fill="#cccccc">Rose</text>
+<text x="594 603 612 621" y="470.25" fill="#cccccc">Ave.</text>
+<rect x="633.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<text x="639 648 657 666" y="470.25" fill="#cccccc">Unit</text>
+<text x="684 693" y="470.25" fill="#cccccc">2B</text>
+<rect x="750.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<text x="756 765 774 783 792 801 810" y="470.25" fill="#cccccc">Bothell</text>
+<rect x="822.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<text x="945 954" y="470.25" fill="#cccccc">79</text>
+<rect x="966.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<text x="972 981 990 999 1008" y="470.25" fill="#cccccc">98011</text>
+<rect x="1065.75" y="456" width="1.5" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="456" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="456" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="475" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="475" width="1.1999998" height="19" fill="#cccccc"/>
+<text x="18" y="489.25" fill="#cccccc">►</text>
+<text x="36 45 54 63 72 81 90 99 108 117" y="489.25" fill="#cccccc">production</text>
+<rect x="280.9" y="475" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="475" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="475" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="475" width="1.2000122" height="19" fill="#cccccc"/>
+<text x="315" y="489.25" fill="#c19c00">3</text>
+<rect x="327.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<text x="396 405" y="489.25" fill="#cccccc">21</text>
+<rect x="417.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<text x="423 432 441" y="489.25" fill="#cccccc">620</text>
+<text x="459 468" y="489.25" fill="#cccccc">W.</text>
+<text x="486 495 504 513 522 531" y="489.25" fill="#cccccc">Tucker</text>
+<text x="549 558 567" y="489.25" fill="#cccccc">Rd.</text>
+<rect x="633.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<text x="639 648 657 666 675 684" y="489.25" fill="#3a96dd">[null]</text>
+<rect x="750.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<text x="756 765 774 783 792 801 810" y="489.25" fill="#cccccc">Bothell</text>
+<rect x="822.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<text x="945 954" y="489.25" fill="#cccccc">79</text>
+<rect x="966.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<text x="972 981 990 999 1008" y="489.25" fill="#cccccc">98011</text>
+<rect x="1065.75" y="475" width="1.5" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="475" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="475" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="494" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="494" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="280.9" y="494" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="494" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="494" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="494" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="494" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="494" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="513" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="513" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="280.9" y="513" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="513" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="513" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="513" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="513" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="513" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="532" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="532" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="280.9" y="532" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="532" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="532" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="532" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="532" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="532" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="551" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="551" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="280.9" y="551" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="551" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="551" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="551" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="1072.9" y="551" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="551" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="570" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="570" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="280.9" y="570" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="570" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="570" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="570" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.75" y="578.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="297" y="578.75" width="774" height="1.5" fill="#cccccc"/>
+<rect x="1072.9" y="570" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="570" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1071" y="578.75" width="3.25" height="1.5" fill="#cccccc"/>
+<rect x="297" y="589" width="774.5" height="19.5" fill="#3a96dd"/>
+<rect x="1.9" y="589" width="1.1999999" height="19" fill="#cccccc"/>
+<rect x="5.9" y="589" width="1.1999998" height="19" fill="#cccccc"/>
+<rect x="280.9" y="589" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="284.9" y="589" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="289.9" y="589" width="1.2000122" height="19" fill="#cccccc"/>
+<rect x="293.9" y="589" width="1.2000122" height="19" fill="#cccccc"/>
+<text x="306 315 324 333 342" y="603.25" fill="#0c0c0c">local</text>
+<text x="360" y="603.25" fill="#0c0c0c">·</text>
+<text x="378 387 396 405 414 423 432 441 450 459 468 477 486 495 504 513 522 531 540 549 558 567 576" y="603.25" fill="#0c0c0c">postgres@adventureworks</text>
+<text x="711 720 729 738 747 756 765 774 783" y="603.25" fill="#0c0c0c">Execution</text>
+<text x="801 810 819 828 837 846 855 864" y="603.25" fill="#0c0c0c">finished</text>
+<text x="882 891" y="603.25" fill="#0c0c0c">in</text>
+<text x="909" y="603.25" fill="#0c0c0c">6</text>
+<text x="927 936" y="603.25" fill="#0c0c0c">ms</text>
+<text x="963 972" y="603.25" fill="#0c0c0c">Ln</text>
+<text x="990 999" y="603.25" fill="#0c0c0c">1,</text>
+<text x="1017 1026 1035" y="603.25" fill="#0c0c0c">Col</text>
+<text x="1053" y="603.25" fill="#0c0c0c">1</text>
+<rect x="1072.9" y="589" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1076.9" y="589" width="1.1999512" height="19" fill="#cccccc"/>
+<rect x="1.9" y="608" width="1.1999999" height="12.099976" fill="#cccccc"/>
+<rect x="1.9" y="618.9" width="7.1" height="1.1999512" fill="#cccccc"/>
+<rect x="5.9" y="608" width="1.1999998" height="8.099976" fill="#cccccc"/>
+<rect x="5.9" y="614.9" width="3.1" height="1.1999512" fill="#cccccc"/>
+<rect x="9" y="614.9" width="270" height="1.1999512" fill="#cccccc"/>
+<rect x="9" y="618.9" width="270" height="1.1999512" fill="#cccccc"/>
+<rect x="284.9" y="608" width="1.2000122" height="12.099976" fill="#cccccc"/>
+<rect x="279" y="618.9" width="7.100006" height="1.1999512" fill="#cccccc"/>
+<rect x="280.9" y="608" width="1.2000122" height="8.099976" fill="#cccccc"/>
+<rect x="279" y="614.9" width="3.100006" height="1.1999512" fill="#cccccc"/>
+<rect x="289.9" y="608" width="1.2000122" height="12.099976" fill="#cccccc"/>
+<rect x="289.9" y="618.9" width="7.100006" height="1.1999512" fill="#cccccc"/>
+<rect x="293.9" y="608" width="1.2000122" height="8.099976" fill="#cccccc"/>
+<rect x="293.9" y="614.9" width="3.100006" height="1.1999512" fill="#cccccc"/>
+<rect x="297" y="614.9" width="774" height="1.1999512" fill="#cccccc"/>
+<rect x="297" y="618.9" width="774" height="1.1999512" fill="#cccccc"/>
+<rect x="1076.9" y="608" width="1.1999512" height="12.099976" fill="#cccccc"/>
+<rect x="1071" y="618.9" width="7.0999756" height="1.1999512" fill="#cccccc"/>
+<rect x="1072.9" y="608" width="1.1999512" height="8.099976" fill="#cccccc"/>
+<rect x="1071" y="614.9" width="3.0999756" height="1.1999512" fill="#cccccc"/>
+<rect x="0" y="627" width="1080.5" height="19.5" fill="#3a96dd"/>
+</svg>

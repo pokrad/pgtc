@@ -20,11 +20,31 @@ pub struct SimpleColumn {
     name: String,
     // pgtc patch (D-040)
     type_oid: u32,
+    // pgtc patch (D-076)
+    table_oid: u32,
+    column_id: i16,
 }
 
 impl SimpleColumn {
-    pub(crate) fn new(name: String, type_oid: u32) -> SimpleColumn {
-        SimpleColumn { name, type_oid }
+    pub(crate) fn new(name: String, type_oid: u32, table_oid: u32, column_id: i16) -> SimpleColumn {
+        SimpleColumn {
+            name,
+            type_oid,
+            table_oid,
+            column_id,
+        }
+    }
+
+    /// OID of the table the column comes from, 0 when it is not a plain table
+    /// column (pgtc patch, D-076).
+    pub fn table_oid(&self) -> u32 {
+        self.table_oid
+    }
+
+    /// Attribute number of the column in its table, 0 when there is none
+    /// (pgtc patch, D-076).
+    pub fn column_id(&self) -> i16 {
+        self.column_id
     }
 
     /// Returns the OID of the column's type (pgtc patch, D-040).
@@ -112,7 +132,14 @@ impl Stream for SimpleQueryStream {
             Message::RowDescription(body) => {
                 let columns: Arc<[SimpleColumn]> = body
                     .fields()
-                    .map(|f| Ok(SimpleColumn::new(f.name().to_string(), f.type_oid())))
+                    .map(|f| {
+                        Ok(SimpleColumn::new(
+                            f.name().to_string(),
+                            f.type_oid(),
+                            f.table_oid(),
+                            f.column_id(),
+                        ))
+                    })
                     .collect::<Vec<_>>()
                     .map_err(Error::parse)?
                     .into();

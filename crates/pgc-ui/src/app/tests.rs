@@ -1,5 +1,6 @@
 mod help_screenshots;
 mod real_server;
+mod row_edit;
 mod screenshots;
 mod svg_cells;
 mod template_editor;
@@ -1448,10 +1449,12 @@ fn export_dialog_and_loaded_rows() {
         pgc_db::Column {
             name: "id".into(),
             type_oid: 23,
+            ..Default::default()
         },
         pgc_db::Column {
             name: "name".into(),
             type_oid: 25,
+            ..Default::default()
         },
     ]);
     rs.push_rows(vec![
@@ -1834,6 +1837,7 @@ fn query_tab_layout_draws_results_and_messages() {
             columns: vec![pgc_db::Column {
                 name: "answer".into(),
                 type_oid: 23,
+                ..Default::default()
             }],
             title: None,
         },
@@ -3831,6 +3835,7 @@ async fn export_ends_when_the_connection_is_lost() {
             columns: vec![pgc_db::Column {
                 name: "id".into(),
                 type_oid: 23,
+                ..Default::default()
             }],
             title: None,
         },

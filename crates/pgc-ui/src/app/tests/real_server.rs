@@ -1520,3 +1520,135 @@ async fn export_against_a_real_server() {
     assert!(a.connections.is_empty(), "{:?}", a.connections);
     assert_eq!(a.tree.servers[0].state, ConnState::Disconnected);
 }
+
+/// Editing a row of a result set (D-076) against a real server: the values are cast
+/// to the column types, a trigger's change is read back, the generated column is
+/// computed again, a too long value is the server's error.
+#[tokio::test]
+#[ignore]
+async fn row_edit_against_a_real_server() {
+    let Ok(password) = std::env::var("PGTC_TEST_PASSWORD") else {
+        return;
+    };
+    let dir = tempfile::tempdir().unwrap();
+    let paths = Paths::with_dirs(dir.path().join("cfg"), dir.path().join("data"));
+    let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
+    let sink: EventSink = Arc::new(move |e| {
+        let _ = tx.send(e);
+    });
+    let mut settings = Settings::default();
+    settings.clipboard.system = false;
+    let startup = pgc_db::conninfo::resolve_with(
+        &pgc_db::conninfo::ConnArgs {
+            host: Some("localhost".into()),
+            username: Some("postgres".into()),
+            dbname: Some("postgres".into()),
+            ..Default::default()
+        },
+        &|_| None,
+    )
+    .unwrap();
+    let startup = pgc_db::conninfo::Resolved {
+        password: Some(password),
+        ..startup
+    };
+    let mut a = App::new(paths, settings, sink, Some(startup));
+    a.frame.screen = Rect::new(0, 0, 100, 30);
+    let hits = Hits::default();
+    async fn pump(
+        a: &mut App,
+        rx: &mut tokio::sync::mpsc::UnboundedReceiver<DbEvent>,
+        hits: &Hits,
+        done: impl Fn(&App) -> bool,
+    ) {
+        while !done(a) {
+            let Ok(e) = tokio::time::timeout(std::time::Duration::from_secs(10), rx.recv()).await
+            else {
+                panic!(
+                    "timeout; status {:?}; messages {:?}",
+                    a.status,
+                    a.query().map(|q| &q.messages)
+                );
+            };
+            a.update(Msg::Db(e.expect("event")), hits);
+        }
+    }
+    let idle = |a: &App| a.query().is_some_and(|q| !q.busy());
+    pump(&mut a, &mut rx, &hits, |a| {
+        a.tree.servers[0].state == ConnState::Connected
+    })
+    .await;
+    key(&mut a, "Home");
+    a.new_query_tab(Some((a.tree.servers[0].uid, "postgres".to_owned())));
+    pump(&mut a, &mut rx, &hits, |a| {
+        a.query().is_some_and(|q| q.connected())
+    })
+    .await;
+    let run = |a: &mut App, sql: &str| {
+        a.focus = Focus::Tabs;
+        a.editor().set_text(sql);
+        key(a, "F5");
+    };
+    run(
+        &mut a,
+        "CREATE TEMP TABLE \"pgtc Row\" (a int, b date, code varchar(5), \
+             note text, total numeric GENERATED ALWAYS AS (a * 2) STORED, PRIMARY KEY (a, b));\n\
+         CREATE FUNCTION pg_temp.pgtc_upper() RETURNS trigger LANGUAGE plpgsql AS \
+             $$BEGIN NEW.note := upper(NEW.note); RETURN NEW; END$$;\n\
+         CREATE TRIGGER pgtc_upper BEFORE UPDATE ON \"pgtc Row\" \
+             FOR EACH ROW EXECUTE FUNCTION pg_temp.pgtc_upper();\n\
+         INSERT INTO \"pgtc Row\" (a, b, code, note) VALUES (1, '2026-01-02', 'x', 'one\ntwo');",
+    );
+    pump(&mut a, &mut rx, &hits, idle).await;
+    assert!(
+        !a.query()
+            .unwrap()
+            .messages
+            .iter()
+            .any(|m| m.text.starts_with("ERROR")),
+        "{:?}",
+        a.query().unwrap().messages
+    );
+    run(&mut a, "SELECT * FROM \"pgtc Row\"");
+    pump(&mut a, &mut rx, &hits, idle).await;
+    a.focus = Focus::Results;
+    assert!(a.is_enabled(Command::EditRow));
+    key(&mut a, "Enter");
+    pump(&mut a, &mut rx, &hits, |a| !a.dialogs.is_empty()).await;
+    let d = a.dialogs.last().unwrap();
+    assert!(matches!(d.kind, DialogKind::EditRow { .. }), "{}", a.status);
+    assert_eq!(d.text("v3"), Some("one\ntwo"));
+    assert_eq!(d.text("v4"), None, "the generated column is read-only");
+
+    // the key (a) and the note change; the trigger makes the note upper case
+    let set = |a: &mut App, id: &str, text: &str| {
+        let d = a.dialogs.last_mut().unwrap();
+        d.set_text(id, text);
+    };
+    set(&mut a, "v0", "21");
+    set(&mut a, "v3", "first\nsecond");
+    key(&mut a, "Ctrl+Enter");
+    if a.row_edit.as_ref().is_some_and(|s| s.sending.is_none()) {
+        // (Ctrl+Enter is not reported everywhere: OK by its button)
+        a.dialogs.last_mut().unwrap().focus_on("ok");
+        key(&mut a, "Enter");
+    }
+    pump(&mut a, &mut rx, &hits, |a| a.row_edit.is_none()).await;
+    assert_eq!(a.status, "Row updated");
+    let row = &a.query().unwrap().results[0].rows[0];
+    assert_eq!(row[0].as_deref(), Some("21"));
+    assert_eq!(row[1].as_deref(), Some("2026-01-02"));
+    assert_eq!(row[3].as_deref(), Some("FIRST\nSECOND"));
+    assert_eq!(row[4].as_deref(), Some("42"));
+
+    // too long for varchar(5): the server says so, the dialog stays
+    key(&mut a, "Enter");
+    pump(&mut a, &mut rx, &hits, |a| !a.dialogs.is_empty()).await;
+    set(&mut a, "v2", "toolong");
+    a.dialogs.last_mut().unwrap().focus_on("ok");
+    key(&mut a, "Enter");
+    pump(&mut a, &mut rx, &hits, |a| a.dialogs.len() == 2).await;
+    let text = &a.dialogs[1].widgets[0].label.text;
+    assert!(text.contains("value too long"), "{text}");
+    assert_eq!(a.query().unwrap().tx, TxStatus::Idle);
+}

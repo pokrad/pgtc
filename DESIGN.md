@@ -1295,7 +1295,8 @@ pgtc (binary)
 ### D-040 — Patched tokio-postgres for the query tool
 - **Status:** Accepted (refines D-006)
 - tokio-postgres 0.7.18's simple-query stream drops the **command tag text**, the
-  **transaction status** (ReadyForQuery) and **column type OIDs** — all needed by D-019.
+  **transaction status** (ReadyForQuery) and **column type OIDs** — all needed by D-019 —
+  and the **table OID and column number** of each result column (D-076).
 - A copy of tokio-postgres 0.7.18 (MIT / Apache-2.0) lives in `vendor/tokio-postgres`
   and is used through `[patch.crates-io]`; the change is small and marked `pgtc patch`:
   - the codec records the status byte of every ReadyForQuery;
@@ -2935,6 +2936,50 @@ pgtc (binary)
 - **Later:** `ANALYZE`, options, `FORMAT JSON`, the dashboard's Sessions list, an
   Explain command for query tabs — each a decision of its own.
 
+### D-076 — Edit one row of a result set
+- **Status:** Accepted (refines D-019, D-040, D-041)
+- **What:** `Enter` on a row of a result set (`edit_row`, `[results]`; grid context
+  menu *Edit row…*) opens a dialog that edits that one row; *OK* updates it in the
+  database and reads it back into the grid. In Messages `Enter` (the same command)
+  still jumps to the line (D-019); the Messages menu's *Jump to line* uses it too.
+- **Editable only when** the result set comes from **one table only**: every column
+  carries the same table OID (the RowDescription's table OID and column number, exposed
+  by the vendored tokio-postgres — D-040 patch extended). A column with table OID 0 (an
+  expression) or from another table makes the result read-only. Also not while the
+  tab's result is running or paused, an export runs, or the tab is not connected.
+- **Table and primary key:** read on the first `Enter` in a result set through the
+  tab's session (`sql/row_edit/*/table.sql`, the table OID as a bind parameter;
+  versioned — generated columns from PostgreSQL 12) and kept with the result set.
+  Only plain and partitioned tables. The table must have a **primary key** and all its
+  columns must be in the result; otherwise the status line says why and *Edit row…* is
+  disabled for that result from then on. A failed read (a lock, an aborted transaction)
+  is not kept: the next `Enter` reads again.
+- **Dialog:** mc-style, scrolling with the focus when the columns do not fit the
+  screen (marks `▲` / `▼` on the frame; mouse wheel); one row per column — name and
+  type, the value as text, a **NULL** checkbox at the end of the row (an empty string
+  is not NULL; checking NULL empties the field, typing into it clears the box).
+  Generated columns, identity `GENERATED ALWAYS` columns and a second copy of a column
+  in the result are shown, not edited. A value with line breaks or tabs shows them as
+  `\n`, `\r`, `\t` in its field (`\\` for a backslash, only in such a field); `F4`
+  (`edit_value`, `[dialog]`) opens the focused field's value in a multi-line editor box
+  (*OK* puts it back). *OK* / *Cancel*.
+- **OK:**
+  - `UPDATE <schema>.<table> SET <changed columns only> WHERE <pk> = …` — values and
+    key as **bind parameters** in text form, cast to the column's type without its
+    modifier (`$1::text::character varying`), so the column checks the modifier as on
+    any assignment (a too long value is the server's error, not cut off); no check of
+    the old values (the new data is simply written). Nothing changed → nothing is sent.
+  - Then `SELECT <the result's columns>::text FROM <table> WHERE <pk> = …` (the new key
+    when the key was changed), and the grid row is replaced with what came back —
+    triggers may have changed the row. A key that no longer finds the row (a trigger
+    changed it) closes the dialog with a status-line note.
+  - The dialog stays while the update is on its way (status *Updating the row…*; *OK*
+    again sends nothing). An error keeps it open with the server's message over it and
+    the typed values; 0 rows updated → *no row was updated*.
+- **Session:** the query tab's own connection — the update follows the tab's auto
+  commit / auto rollback and its open transaction (D-019); pgtc's own `BEGIN` /
+  `ROLLBACK` are noted in Messages, the transaction status in the tab label.
+
 ---
 
 ## 3. Change log
@@ -3119,3 +3164,5 @@ pgtc (binary)
 | 2026-11-22 | D-011 updated: collapsing a database in the object tree closes its connection and drops what was loaded below it; expanding it again connects again. |
 | 2026-11-22 | D-011 updated: collapsing a server row closes the connections of all its databases the same way; the server connection stays. |
 | 2026-11-26 | D-075 added: `Ctrl+Q` in the profiler shows the execution plan of the entry's statement — plain `EXPLAIN`, never `ANALYZE`, fixed options, on a short-lived session in the entry's database; logged parameter values as bind parameters, else the generic plan (PostgreSQL 16+). Profiler only. D-058 updated: the key. |
+| 2026-12-02 | D-076 accepted: `Enter` on a result row (`edit_row`, context menu *Edit row…*) edits that row in a scrolling dialog — only when every column comes from one table that has a primary key in the result; `UPDATE` of the changed columns by primary key with bind parameters, then the row is read back by key and replaced in the grid; on the query tab's own connection and transaction; multi-line editor box for a field (`F4`). D-040 updated: table OID and column number of result columns. |
+| 2026-12-02 | D-076 implemented and detailed: the table and its primary key are read on the first `Enter` in a result set and kept with it (no key: status line, item off for that result); NULL checkbox at the end of each field's row; dialogs can scroll their fields; `\n` / `\r` / `\t` / `\\` only in fields of values with line breaks or tabs; values cast to the type without its modifier; the dialog stays until the answer; `Enter` in Messages still jumps to the line (`edit_row` there). |

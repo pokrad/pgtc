@@ -85,7 +85,8 @@ earlier ones were dropped; errors are never dropped.</p>
 <tr><td class="k"><kbd>Ctrl+C</kbd> / <kbd>Ctrl+Insert</kbd></td><td>Copy the cell — the complete value, also when shown truncated.</td></tr>
 <tr><td class="k"><kbd>Ctrl+A</kbd>, <kbd>Ctrl+C</kbd></td><td>Copy the loaded rows: tab-separated, with a header row.</td></tr>
 <tr><td class="k"><kbd>Alt+End</kbd></td><td>Fetch all rows.</td></tr>
-<tr><td class="k"><kbd>F2</kbd></td><td>Context menu: <i>Export result…</i>, <i>Fetch all</i>.</td></tr>
+<tr><td class="k"><kbd>Enter</kbd></td><td>Edit the row — see <a href="#edit">Editing a row</a>.</td></tr>
+<tr><td class="k"><kbd>F2</kbd></td><td>Context menu: <i>Edit row…</i>, <i>Export result…</i>, <i>Fetch all</i>.</td></tr>
 </table></div>
 <ul>
   <li>Values are the server's text output: they follow <code>DateStyle</code>, <code>IntervalStyle</code>,
@@ -94,6 +95,44 @@ earlier ones were dropped; errors are never dropped.</p>
       right-aligned.</li>
   <li>A column is at most 40 characters wide; a longer value ends with <code>…</code>. A line break is shown as
       <code>↵</code>, a tab as <code>→</code>; copying gives the real characters.</li>
+</ul>
+
+<h3 id="edit">Editing a row</h3>
+<figure>
+  <img src="img/row-edit.svg" alt="Editing a row" loading="lazy">
+  <figcaption><kbd>Enter</kbd> on a row of <code>person.address</code>.</figcaption>
+</figure>
+<p><kbd>Enter</kbd> on a row (<i>Edit row…</i> in the <kbd>F2</kbd> menu) opens it in a dialog, one field per
+column. Possible only when:</p>
+<ul>
+  <li>every column of the result set comes from <b>one table</b> (plain or partitioned) — no expressions, no
+      joins; the table OID of each column in the RowDescription decides;</li>
+  <li>the table has a <b>primary key</b> and all its columns are in the result;</li>
+  <li>the result is complete (not running or paused) and the tab is connected.</li>
+</ul>
+<p>The table and its key are read on the first <kbd>Enter</kbd> in a result set; when the rows cannot be edited,
+the status line says why.</p>
+<div class="tablewrap"><table>
+<tr><th>In the dialog</th><th></th></tr>
+<tr><td class="k"><kbd>Tab</kbd> / <kbd>Shift+Tab</kbd></td><td>Next / previous field or NULL box; the fields scroll when they do not fit.</td></tr>
+<tr><td class="k"><kbd>Space</kbd> on <code>[ ] NULL</code></td><td>Set the column to NULL (the field empties). An empty field is an empty string, not NULL; typing into the field clears the box.</td></tr>
+<tr><td class="k"><kbd>F4</kbd></td><td>The field's value in a multi-line box (<kbd>Enter</kbd> is a new line there).</td></tr>
+<tr><td class="k"><kbd>Enter</kbd> / <kbd>Ctrl+Enter</kbd></td><td>OK: write the row.</td></tr>
+</table></div>
+<ul>
+  <li>Generated columns, identity <code>GENERATED ALWAYS</code> columns and a second copy of a column are shown,
+      not edited.</li>
+  <li>A value with line breaks or tabs shows them as <code>\n</code>, <code>\r</code>, <code>\t</code> in its
+      field, a backslash as <code>\\</code>; in other fields a backslash is itself.</li>
+  <li>OK sends <code>UPDATE … SET</code> <b>only the changed columns</b> <code>WHERE</code> the original key,
+      values as bind parameters cast to the column type (the type modifier is checked as on any assignment: a
+      too long <code>varchar</code> is an error, not cut). The old values are not compared: the update overwrites
+      whatever the row holds now.</li>
+  <li>Then the row is read back by its (new) key and replaced in the grid — what <code>BEFORE</code> triggers,
+      defaults and generated columns made of it.</li>
+  <li>It runs on the tab's session: with <i>auto commit</i> off it opens (or joins) the transaction, with
+      <i>auto rollback</i> an error rolls it back, as for <kbd>F5</kbd>.</li>
+  <li>An error, or no row found by the key, keeps the dialog open with the typed values.</li>
 </ul>
 
 <h3 id="batches">Large results: 1,000 rows at a time</h3>

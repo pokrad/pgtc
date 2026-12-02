@@ -108,6 +108,8 @@ pub(crate) enum Request {
     },
     /// The execution plan of a statement (D-075).
     Explain(crate::explain::ExplainRequest),
+    /// Updates one row of a result set and reads it back (D-076).
+    EditRow(Box<crate::row_edit::RowEditRequest>),
     Close,
 }
 
@@ -169,6 +171,12 @@ pub enum DbEvent {
         id: ConnId,
         key: u64,
         result: Result<crate::explain::Plan, DbError>,
+    },
+    /// Answer to [`ConnectionHandle::edit_row`] (D-076).
+    RowEdited {
+        id: ConnId,
+        key: u64,
+        edited: crate::row_edit::RowEdited,
     },
     /// A notice from the server (`RAISE NOTICE`, warnings, ...).
     Notice {
@@ -289,6 +297,12 @@ impl ConnectionHandle {
     /// with [`DbEvent::Plan`] carrying the request's `key`.
     pub fn explain(&self, request: crate::explain::ExplainRequest) {
         let _ = self.tx.send(Request::Explain(request));
+    }
+
+    /// Updates one row and reads it back (D-076); answered with [`DbEvent::RowEdited`]
+    /// carrying the request's `key`.
+    pub fn edit_row(&self, request: crate::row_edit::RowEditRequest) {
+        let _ = self.tx.send(Request::EditRow(Box::new(request)));
     }
 
     /// Ends a paused result without reading its remaining rows into the UI: the
@@ -655,6 +669,14 @@ async fn run(
                     id,
                     key: req.key,
                     result,
+                });
+            }
+            Some(Request::EditRow(req)) => {
+                let edited = crate::row_edit::edit_row(&client, &req).await;
+                sink(DbEvent::RowEdited {
+                    id,
+                    key: req.key,
+                    edited,
                 });
             }
             Some(Request::Catalog(req)) => {

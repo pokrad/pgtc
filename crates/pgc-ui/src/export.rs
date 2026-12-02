@@ -397,6 +397,7 @@ mod tests {
         Column {
             name: name.to_owned(),
             type_oid,
+            ..Default::default()
         }
     }
 

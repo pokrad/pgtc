@@ -1,6 +1,6 @@
 //! Lookups through a query tab's connection and their answers: choice lists of the
 //! template form (D-046), autocomplete names (D-052), tables for the generate commands
-//! (D-054).
+//! (D-054), the table of a row to edit (D-076).
 
 use pgc_db::DbError;
 use pgc_sql::devtemplate;
@@ -34,6 +34,10 @@ pub(super) enum LookupTarget {
     AiStructure {
         tab: u64,
     },
+    /// The table of a result set whose row is to be edited (D-076).
+    RowSource {
+        at: super::state::RowRef,
+    },
     /// Autocomplete names of query tab `tab` (D-052).
     Names {
         tab: u64,
@@ -51,6 +55,7 @@ impl LookupTarget {
             | LookupTarget::View { tab, .. }
             | LookupTarget::AiStructure { tab }
             | LookupTarget::Names { tab, .. } => Some(*tab),
+            LookupTarget::RowSource { at } => Some(at.tab),
             LookupTarget::Field(..) | LookupTarget::Row(..) => None,
         }
     }
@@ -92,6 +97,7 @@ impl App {
             }
             LookupTarget::View { tab, shown } => self.view_loaded(tab, &shown, result),
             LookupTarget::AiStructure { tab } => self.ai_structure_loaded(tab, result),
+            LookupTarget::RowSource { at } => self.row_source_loaded(at, result),
         }
     }
 

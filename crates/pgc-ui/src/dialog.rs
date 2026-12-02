@@ -171,6 +171,14 @@ pub enum DialogKind {
         tab: u64,
         index: usize,
     },
+    /// Edit a row of a result set of query tab `tab` (D-076), and the multi-line box
+    /// of its field `field` over it.
+    EditRow {
+        tab: u64,
+    },
+    EditRowValue {
+        field: usize,
+    },
 }
 
 /// What a [`DialogKind::TemplateName`] dialog names.
@@ -270,6 +278,9 @@ pub struct Widget {
     pub id: &'static str,
     pub label: HotText,
     pub kind: WidgetKind,
+    /// Drawn at the right end of the row of the widget before it (a checkbox after
+    /// an input, D-076) instead of a row of its own.
+    pub inline: bool,
 }
 
 impl Widget {
@@ -289,6 +300,7 @@ impl Widget {
                 hot: None,
             },
             kind: WidgetKind::Label,
+            inline: false,
         }
     }
 
@@ -303,7 +315,14 @@ impl Widget {
                 masked: false,
                 label_width,
             },
+            inline: false,
         }
+    }
+
+    /// Drawn at the right end of the previous widget's row ([`Widget::inline`]).
+    pub fn inline(mut self) -> Self {
+        self.inline = true;
+        self
     }
 
     /// Input showing `*` instead of the characters.
@@ -319,6 +338,7 @@ impl Widget {
             id,
             label: HotText::new(label),
             kind: WidgetKind::Checkbox { checked },
+            inline: false,
         }
     }
 
@@ -343,6 +363,7 @@ impl Widget {
                 rows,
                 made_rows: rows,
             },
+            inline: false,
         }
     }
 
@@ -371,6 +392,7 @@ impl Widget {
                 label_width,
                 open: None,
             },
+            inline: false,
         }
     }
 
@@ -389,6 +411,7 @@ impl Widget {
                 offset: 0,
                 rows,
             },
+            inline: false,
         }
     }
 
@@ -403,6 +426,7 @@ impl Widget {
                 editor: MemoEditor(Box::new(editor)),
                 rows: rows.max(1),
             },
+            inline: false,
         }
     }
 
@@ -411,6 +435,7 @@ impl Widget {
             id: button.id(),
             label: HotText::new(label),
             kind: WidgetKind::Button { default, button },
+            inline: false,
         }
     }
 
@@ -440,6 +465,9 @@ impl Widget {
 
     /// Rows used by a non-button widget.
     fn height(&self) -> u16 {
+        if self.inline {
+            return 0;
+        }
         let label_rows = u16::from(self.has_label_row());
         match &self.kind {
             WidgetKind::Label => self.label.text.lines().count().max(1) as u16,
@@ -576,6 +604,11 @@ pub struct Dialog {
     pub width: u16,
     /// Use the error colours (red box).
     pub error: bool,
+    /// The widgets scroll when they do not fit the screen (D-076): only `view_rows`
+    /// rows of them are shown, from row `scroll` on.
+    scrolling: bool,
+    scroll: u16,
+    view_rows: u16,
 }
 
 const CHROME_X: u16 = 6; // padding + frame + margin on both sides
@@ -592,7 +625,95 @@ impl Dialog {
             field: focus,
             width,
             error: false,
+            scrolling: false,
+            scroll: 0,
+            view_rows: 0,
         }
+    }
+
+    /// The widgets scroll, the focused one kept in view; [`Self::fit_text`] sizes the
+    /// dialog to the screen.
+    pub fn scrolling(mut self) -> Self {
+        self.scrolling = true;
+        self
+    }
+
+    /// Rows of all widgets but the buttons.
+    fn content_rows(&self) -> u16 {
+        self.widgets
+            .iter()
+            .filter(|w| !w.is_button())
+            .map(Widget::height)
+            .sum()
+    }
+
+    /// Rows shown of the widgets (all of them, unless the dialog scrolls).
+    fn shown_rows(&self) -> u16 {
+        let content = self.content_rows();
+        if self.scrolling && self.view_rows > 0 {
+            content.min(self.view_rows)
+        } else {
+            content
+        }
+    }
+
+    /// First row (counted over all widgets) of widget `i`; an inline one is on the
+    /// row of the widget before it.
+    fn row_of(&self, i: usize) -> u16 {
+        let mut i = i;
+        while i > 0 && self.widgets[i].inline {
+            i -= 1;
+        }
+        self.widgets[..i]
+            .iter()
+            .filter(|w| !w.is_button())
+            .map(Widget::height)
+            .sum()
+    }
+
+    /// Scrolls so that the focused widget is shown.
+    fn keep_focus_shown(&mut self) {
+        if !self.scrolling || self.view_rows == 0 {
+            return;
+        }
+        let Some(w) = self.widgets.get(self.focus) else {
+            return;
+        };
+        if w.is_button() {
+            return;
+        }
+        let top = self.row_of(self.focus);
+        let height = if w.inline { 1 } else { w.height().max(1) };
+        if top < self.scroll {
+            self.scroll = top;
+        } else if top + height > self.scroll + self.view_rows {
+            self.scroll = (top + height).saturating_sub(self.view_rows);
+        }
+        let max = self.content_rows().saturating_sub(self.view_rows);
+        self.scroll = self.scroll.min(max);
+    }
+
+    /// Mouse wheel over a scrolling dialog; false if it does not scroll.
+    pub fn scroll_wheel(&mut self, delta: isize) -> bool {
+        if !self.scrolling {
+            return false;
+        }
+        let max = self.content_rows().saturating_sub(self.view_rows) as isize;
+        self.scroll = (self.scroll as isize + delta).clamp(0, max.max(0)) as u16;
+        // the focus stays on a widget that is shown
+        let shown = |d: &Self, i: usize| {
+            let top = d.row_of(i);
+            top >= d.scroll && top < d.scroll + d.view_rows
+        };
+        if !self.widgets[self.focus].is_button() && !shown(self, self.focus) {
+            let first = (0..self.widgets.len()).find(|&i| {
+                self.widgets[i].focusable() && !self.widgets[i].is_button() && shown(self, i)
+            });
+            if let Some(i) = first {
+                self.focus = i;
+            }
+        }
+        true
     }
 
     /// A message box with an OK button.
@@ -676,6 +797,7 @@ impl Dialog {
     pub fn focus_on(&mut self, id: &str) {
         if let Some(i) = self.widgets.iter().position(|w| w.id == id) {
             self.focus = i;
+            self.keep_focus_shown();
         }
     }
 
@@ -698,6 +820,13 @@ impl Dialog {
             self.find(id).map(|w| &w.kind),
             Some(WidgetKind::Checkbox { checked: true })
         )
+    }
+
+    /// Checks or clears checkbox `id`.
+    pub fn set_checked(&mut self, id: &str, value: bool) {
+        if let Some(WidgetKind::Checkbox { checked }) = self.kind_mut(id) {
+            *checked = value;
+        }
     }
 
     /// Text of memo `id`.
@@ -1149,6 +1278,7 @@ impl Dialog {
         }
         let was_focused = self.focus == i;
         self.focus = i;
+        self.keep_focus_shown();
         let w = &mut self.widgets[i];
         match &mut w.kind {
             WidgetKind::Checkbox { checked } => *checked = !*checked,
@@ -1171,6 +1301,7 @@ impl Dialog {
         };
         let len = order.len() as isize;
         self.focus = order[(pos as isize + delta).rem_euclid(len) as usize];
+        self.keep_focus_shown();
     }
 
     fn list_rows(&self) -> isize {
@@ -1183,6 +1314,12 @@ impl Dialog {
     /// Sizes every text widget to fit `screen` (called on each update, so a resized
     /// terminal is followed).
     pub fn fit_text(&mut self, screen: Rect) {
+        if self.scrolling {
+            let buttons = u16::from(self.widgets.iter().any(Widget::is_button)) * 2;
+            // one free row above and below the dialog
+            self.view_rows = screen.height.saturating_sub(CHROME_Y + buttons + 2).max(1);
+            self.keep_focus_shown();
+        }
         let others: u16 = self
             .widgets
             .iter()
@@ -1527,12 +1664,7 @@ impl Dialog {
 
     /// Outer rectangle of the dialog, centred in `screen`.
     pub fn area(&self, screen: Rect) -> Rect {
-        let content: u16 = self
-            .widgets
-            .iter()
-            .filter(|w| !w.is_button())
-            .map(Widget::height)
-            .sum();
+        let content = self.shown_rows();
         let buttons = u16::from(self.widgets.iter().any(Widget::is_button)) * 2;
         let width = self.width.min(screen.width);
         let height = (content + buttons + CHROME_Y).min(screen.height);
@@ -1554,14 +1686,36 @@ impl Dialog {
         };
         let bottom = inner.y + inner.height;
         let mut areas = vec![Rect::default(); self.widgets.len()];
-        let mut y = inner.y;
+        // rows of all widgets, counted from the first; those above `scroll` or below
+        // the shown ones get no area
+        let scroll = if self.scrolling { self.scroll } else { 0 };
+        let shown_end = scroll + self.shown_rows();
+        let mut row = 0u16;
+        let mut last: Option<usize> = None;
         for (i, w) in self.widgets.iter().enumerate() {
             if w.is_button() {
                 continue;
             }
-            let h = w.height().min(bottom.saturating_sub(y));
-            areas[i] = Rect::new(inner.x, y, inner.width, h);
-            y += h;
+            if w.inline {
+                // at the right end of the previous widget's first row
+                if let Some(p) = last
+                    && areas[p].height > 0
+                {
+                    let prev = areas[p];
+                    let width = (w.label.width() as u16 + 4).min(prev.width);
+                    areas[p].width = prev.width - width;
+                    areas[i] = Rect::new(prev.x + prev.width - width, prev.y, width, 1);
+                }
+                continue;
+            }
+            let h = w.height();
+            if !self.scrolling || (row >= scroll && row + h <= shown_end) {
+                let y = inner.y + (row - scroll);
+                let h = h.min(bottom.saturating_sub(y));
+                areas[i] = Rect::new(inner.x, y, inner.width, h);
+            }
+            row += h;
+            last = Some(i);
         }
         let total: u16 = self
             .widgets
@@ -1618,6 +1772,18 @@ impl Dialog {
         );
 
         let areas = self.widget_areas(outer);
+        // more widgets above / below: marks on the right frame line
+        if self.scrolling {
+            let x = framed.right().saturating_sub(1);
+            let top = outer.y + CHROME_Y / 2;
+            if self.scroll > 0 {
+                frame.render_widget(Paragraph::new("▲").style(normal), Rect::new(x, top, 1, 1));
+            }
+            if self.scroll + self.shown_rows() < self.content_rows() {
+                let y = top + self.shown_rows().saturating_sub(1);
+                frame.render_widget(Paragraph::new("▼").style(normal), Rect::new(x, y, 1, 1));
+            }
+        }
         for (i, (w, area)) in self.widgets.iter().zip(&areas).enumerate() {
             if area.height == 0 || area.width == 0 {
                 continue;

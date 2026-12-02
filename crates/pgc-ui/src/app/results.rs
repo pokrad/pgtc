@@ -13,12 +13,13 @@ impl App {
     pub(super) fn open_results_menu(&mut self, anchor: (u16, u16)) {
         let entries = if self.query().is_some_and(|q| q.on_messages()) {
             vec![
-                menu::item("&Jump to line", Command::Accept),
+                menu::item("&Jump to line", Command::EditRow),
                 menu::item("&Copy message", Command::Copy),
                 menu::item("Copy &all messages", Command::CopyAllMessages),
             ]
         } else {
             vec![
+                menu::item("&Edit row…", Command::EditRow),
                 menu::item("E&xport result…", Command::ExportResult),
                 menu::item("&Fetch all", Command::FetchAll),
             ]
@@ -100,7 +101,7 @@ impl App {
                 }
                 Command::Copy => q.messages_copy_text(),
                 Command::CopyAllMessages => q.all_messages_text(),
-                Command::Accept => {
+                Command::Accept | Command::EditRow => {
                     self.jump_to_message();
                     return true;
                 }
@@ -113,6 +114,13 @@ impl App {
             }
             return true;
         }
+        if cmd == Command::EditRow {
+            self.edit_row();
+            return true;
+        }
+        let Some(q) = self.query_mut() else {
+            return false;
+        };
         let i = q.active_result;
         let Some(rs) = q.results.get_mut(i) else {
             return matches!(
